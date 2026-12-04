@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>风物 · 河西锦廊</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=37" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main>
+    <div class="container" style="padding-top:36px;display:flex;align-items:center;gap:26px;flex-wrap:wrap">
+      <div style="width:340px;height:180px;background:var(--paper-deep);border-radius:4px;overflow:hidden;position:relative">
+        <img src="assets/img/foods/food-01.jpg" alt="河西地方风味" style="width:100%;height:100%;object-fit:cover" />
+        <div style="position:absolute;inset:0;background:rgba(139,69,19,.12)"></div>
+        <div style="position:absolute;inset:0;border:2px solid rgba(139,69,19,.25)"></div>
+      </div>
+      <div class="section-head" style="flex:1;min-width:320px;margin-bottom:0">
+        <div class="kicker">河西风物</div>
+        <h1>吃什么、带什么、看什么</h1>
+        <p>地方文化不只写在史书里，也落在餐桌上、器物里和唱腔中。</p>
+      </div>
+    </div>
+    <div class="container" style="padding-top:14px">
+      <div class="anchor-bar">
+        <a href="#foods">必吃</a>
+        <a href="#souvenirs">伴手礼</a>
+        <a href="#heritage">非遗风物</a>
+      </div>
+    </div>
+
+    <section class="section" id="foods">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">地方风味</div>
+          <h2>必吃：五城二十味</h2>
+          <p>点城名换城市，图片可以点开看大图。</p>
+        </div>
+        <div class="city-tabs" id="foodTabs"><div class="loading">加载中…</div></div>
+        <div id="foodPanels"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="souvenirs" style="background:var(--paper-veil)">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">带得走</div>
+          <h2>带点什么走：九件伴手礼</h2>
+          <p>带得走的多是干货和器具；送人还是自用，挑法不一样。</p>
+        </div>
+        <div class="souvenir-grid" id="souvenirGrid"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="heritage">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">活态文化</div>
+          <h2>非遗风物</h2>
+          <p>唱腔、手艺与织法，是这条走廊还在活着的部分。</p>
+        </div>
+        <div class="heritage-grid" id="heritageGrid"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div>
+          <h2>看完风物，再看它们从哪来</h2>
+          <p>一条走廊上的人来来去去，吃法和手艺就留了下来。</p>
+        </div>
+        <a class="btn" href="history.html">看历史走廊</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="foodLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lbName">
+    <div class="lb-card">
+      <button class="lb-close" type="button" aria-label="关闭">✕</button>
+      <div class="lb-fig"><img id="lbImg" src="" alt="" /></div>
+      <div class="lb-cap">
+        <div class="lb-kicker" id="lbCity"></div>
+        <h4 id="lbName"></h4>
+        <p id="lbDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/common.js?v=32"></script>
+  <script>
+    renderNav('culture');
+    renderFooter();
+
+    (async () => {
+      const [localFoods, cities, heritage] = await Promise.all([
+        apiGet('localFoods'), apiGet('cities'), apiGet('heritage'),
+      ]);
+      const cityList = sortByOrder(cities);
+      const foods = sortByOrder(localFoods);
+      const byCity = Object.fromEntries(cityList.map((c) => [c.name, c]));
+      const foodByCity = Object.fromEntries(
+        cityList.map((c) => [c.name, foods.filter((f) => f.category === '美食' && f.city === c.name)]),
+      );
+      const foodCities = cityList.filter((c) => (foodByCity[c.name] || []).length > 0);
+      const numerals = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+      const foodTabs = document.getElementById('foodTabs');
+      const foodPanels = document.getElementById('foodPanels');
+      foodTabs.innerHTML = foodCities
+        .map((c, i) => `
+          <button class="city-tab ${i === 0 ? 'active' : ''}" data-fcity="${esc(c.name)}" style="--city-accent:${esc(c.colorHex)}">
+            ${esc(c.name)}
+          </button>`)
+        .join('');
+
+      foodPanels.innerHTML = foodCities
+        .map((c, i) => {
+          const list = foodByCity[c.name] || [];
+          return `
+          <div class="city-panel ${i === 0 ? 'active' : ''}" data-fpanel="${esc(c.name)}">
+            <div class="dish-page" style="--city-accent:${esc(c.colorHex)}">
+              <div class="dish-head">
+                <h3>${esc(c.name)}风味</h3>
+                <span class="dh-tag">${esc(c.tagline || '')} · ${list.length} 味</span>
+              </div>
+              <div class="stamp-grid">
+                ${list.map((f, idx) => `
+                <div class="stamp" role="button" tabindex="0" aria-label="放大查看${esc(f.name)}"
+                     data-fname="${esc(f.name)}" data-fcity="${esc(c.name)}"
+                     data-fimg="${esc(f.imageUrl)}" data-fdesc="${esc(f.description)}">
+                  <div class="stamp-inner">
+                    <div class="st-top">
+                      <span class="st-no">第${numerals[idx] || idx + 1}味</span>
+                      <span class="st-city">${esc(c.name)}</span>
+                    </div>
+                    <div class="st-fig">
+                      <img src="${esc(f.imageUrl)}" alt="${esc(f.name)}" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('is-img-missing')" />
+                    </div>
+                    <h4 class="st-name">${esc(f.name)}</h4>
+                    <p class="st-desc">${esc(f.description)}</p>
+                  </div>
+                  <span class="st-postmark"><span>${esc(c.name)}<small>河西</small></span></span>
+                </div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+        })
+        .join('');
+
+      foodTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.city-tab');
+        if (!btn) return;
+        foodTabs.querySelectorAll('.city-tab').forEach((t) => t.classList.toggle('active', t === btn));
+        foodPanels.querySelectorAll('.city-panel').forEach((p) => p.classList.toggle('active', p.dataset.fpanel === btn.dataset.fcity));
+      });
+
+      document.getElementById('souvenirGrid').innerHTML = foods
+        .filter((f) => f.category === '特产')
+        .map((f) => {
+          const c = byCity[f.city];
+          const accent = c ? c.colorHex : '#8b4513';
+          return `
+          <article class="card sv-card" style="--city-accent:${esc(accent)}">
+            <img class="sv-img" src="${esc(f.imageUrl)}" alt="${esc(f.name)}" onerror="this.style.display='none';this.parentNode.classList.add('is-img-missing')" />
+            <div class="sv-body">
+              <div class="sv-city" style="color:${esc(accent)}">${esc(f.city)}</div>
+              <h5>${esc(f.name)}</h5>
+              <p>${esc(f.description)}</p>
+              <div class="sv-bottom"><span class="tag">${esc(f.city)}</span><span class="tag">特产</span></div>
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      document.getElementById('heritageGrid').innerHTML = sortByOrder(heritage)
+        .map((h, i) => {
+          const c = byCity[h.city];
+          const color = c ? c.colorHex : '#8b4513';
+          return `
+          <article class="card heritage-card ${h.imageUrl ? 'has-img' : ''}" style="--card-color:${esc(color)}">
+            ${h.imageUrl ? `<img class="h-img" src="${esc(h.imageUrl)}" alt="${esc(h.name)}" />` : ''}
+            <div class="h-no">${String(i + 1).padStart(2, '0')}</div>
+            <div class="h-kind">${esc(h.kind)} · ${esc(h.city)}</div>
+            <h3>${esc(h.name)}</h3>
+            <p>${esc(h.intro)}</p>
+            <div class="h-exp"><span>怎么体验</span>${esc(h.experience)}</div>
+          </article>`;
+        })
+        .join('') || '<div class="loading">暂无内容</div>';
+
+      const lb = document.getElementById('foodLightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbName = document.getElementById('lbName');
+      const lbCity = document.getElementById('lbCity');
+      const lbDesc = document.getElementById('lbDesc');
+      const lbClose = lb.querySelector('.lb-close');
+      let lbLastFocus = null;
+
+      const openLightbox = (card) => {
+        lbLastFocus = document.activeElement;
+        lbImg.src = card.dataset.fimg;
+        lbImg.alt = card.dataset.fname;
+        lbName.textContent = card.dataset.fname;
+        lbCity.textContent = card.dataset.fcity + ' · 特色小吃';
+        lbDesc.textContent = card.dataset.fdesc;
+        lb.classList.add('show');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      };
+      const closeLightbox = () => {
+        lb.classList.remove('show');
+        lb.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lbLastFocus) lbLastFocus.focus();
+      };
+
+      foodPanels.addEventListener('click', (e) => {
+        const card = e.target.closest('.stamp');
+        if (card) openLightbox(card);
+      });
+      foodPanels.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.stamp');
+        if (!card) return;
+        e.preventDefault();
+        openLightbox(card);
+      });
+      lbClose.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb.classList.contains('show')) closeLightbox();
+      });
+    })().catch((e) => {
+      console.error(e);
+      ['foodPanels', 'souvenirGrid', 'heritageGrid'].forEach((id) => {
+        document.getElementById(id).innerHTML = '<div class="loading">数据加载失败，请确认数据服务已启动（http://localhost:3000）</div>';
+      });
+    });
+  </script>
+</body>
+</html>

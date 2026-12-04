@@ -1,0 +1,1014 @@
+{
+  "cities": [
+    {
+      "id": 1,
+      "name": "张掖",
+      "color": "丹霞红",
+      "colorHex": "#8B3A2E",
+      "tagline": "丹霞与石窟之间",
+      "intro": "古称甘州，取张国臂掖、以通西域之意。黑河滋养出走廊里最肥美的绿洲，城外七彩丹霞层层铺开，城内大佛寺卧佛长三十四点五米。马蹄寺石窟始凿于北凉，三十三天石窟悬在崖壁之上。",
+      "highlights": [
+        "七彩丹霞",
+        "马蹄寺石窟",
+        "大佛寺",
+        "平山湖大峡谷",
+        "张掖国家湿地公园",
+        "山丹军马场"
+      ],
+      "stayTime": "2 天",
+      "sortOrder": 1,
+      "nickname": "金张掖",
+      "bestSeason": "6—10 月",
+      "memory": "装一城丹霞的红，也装一城湿地的绿。"
+    },
+    {
+      "id": 2,
+      "name": "敦煌",
+      "color": "大漠金",
+      "colorHex": "#C89B3C",
+      "tagline": "丝路上的艺术宝库",
+      "intro": "古称沙州，丝路出阳关、玉门关前的最后一座大城。莫高窟历十个朝代营建，现存七百三十五窟、四万五千平方米壁画；城南鸣沙山环抱月牙泉，沙不填泉、泉不涸竭。藏经洞文献让它被称为中古时代的百科全书。",
+      "highlights": [
+        "莫高窟",
+        "鸣沙山月牙泉",
+        "阳关遗址",
+        "玉门关",
+        "雅丹国家地质公园",
+        "西千佛洞"
+      ],
+      "stayTime": "2-3 天",
+      "sortOrder": 2,
+      "nickname": "华戎所交一大都会",
+      "bestSeason": "5—10 月",
+      "memory": "沙是金的，窟是金黄的，连风里都带着土黄。"
+    },
+    {
+      "id": 3,
+      "name": "嘉峪关",
+      "color": "雄关青",
+      "colorHex": "#3D5A6C",
+      "tagline": "天下第一雄关",
+      "intro": "明洪武五年宋国公冯胜选址建关，是明长城最西端的关隘。关城由内城、外城、瓮城、罗城层层套叠，三层城楼与两侧长城、墩台连成完整防线。南望祁连雪峰，北眺黑山戈壁，自古为河西咽喉。",
+      "highlights": [
+        "嘉峪关关城",
+        "悬壁长城",
+        "长城第一墩",
+        "魏晋墓地下画廊",
+        "讨赖河大峡谷",
+        "东湖生态景区"
+      ],
+      "stayTime": "1 天",
+      "sortOrder": 3,
+      "nickname": "天下第一雄关",
+      "bestSeason": "5—10 月",
+      "memory": "青灰的城墙一立，河西就分出了关内与关外。"
+    },
+    {
+      "id": 4,
+      "name": "武威",
+      "color": "凉州绿",
+      "colorHex": "#4A7C59",
+      "tagline": "五凉古都，石窟鼻祖",
+      "intro": "古称凉州，河西四郡之首，前凉、后凉、南凉、北凉、西凉都曾在此建都。雷台汉墓出土的铜奔马后来成为中国旅游标志；天梯山石窟凿于北凉，被称作石窟鼻祖。凉州词与西凉乐舞从这里传向中原。",
+      "highlights": [
+        "雷台汉墓",
+        "天梯山石窟",
+        "白塔寺遗址",
+        "武威文庙",
+        "鸠摩罗什寺",
+        "西夏博物馆"
+      ],
+      "stayTime": "1-2 天",
+      "sortOrder": 4,
+      "nickname": "银武威",
+      "bestSeason": "5—10 月",
+      "memory": "铜奔马踏着的那只鸟，是从凉州飞出去的。"
+    },
+    {
+      "id": 5,
+      "name": "酒泉",
+      "color": "弱水蓝",
+      "colorHex": "#33658A",
+      "tagline": "城下有泉，其水若酒",
+      "intro": "古称肃州，河西四郡之一。相传霍去病大破匈奴后将御酒倾入泉中与将士共饮，酒泉由此得名。城西锁阳城是丝路上保存最完整的古城之一，瓜州榆林窟的西夏壁画可与莫高窟比肩，向北则是东风航天城。市区半日可走完，精华散在瓜州、金塔、肃北。",
+      "highlights": [
+        "西汉酒泉胜迹",
+        "锁阳城遗址",
+        "榆林窟",
+        "金塔胡杨林",
+        "东风航天城",
+        "瓜州东千佛洞"
+      ],
+      "stayTime": "市区 1 天；含瓜州、金塔 3—4 天",
+      "sortOrder": 5,
+      "nickname": "丝路重镇",
+      "bestSeason": "5—10 月",
+      "memory": "泉里的酒早已散尽，只剩天色与弱水，蓝得干净。"
+    }
+  ],
+  "historySections": [
+    {
+      "id": 1,
+      "title": "地理走廊",
+      "content": "祁连雪山与戈壁大漠之间，沙漠、戈壁、雅丹、丹霞、草原、森林、雪山、冰川依次展开，除海洋以外的地貌在此尽数呈现。",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "title": "民族走廊",
+      "content": "汉、匈奴、吐蕃、回鹘、蒙古、裕固等民族在此交汇共荣，两千多年来至少三分之一的时间由少数民族扮演主要角色，是路线最长、历时最久的民族走廊。",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "title": "历史走廊",
+      "content": "张骞凿空、凉州会谈、丝路商贸，这里是中国走向世界的第一条通道，一条河西走廊，半部华夏历史。",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "title": "艺术走廊",
+      "content": "天梯山、马蹄寺、榆林窟、莫高窟星罗棋布，简牍、彩陶、壁画、岩画、雕塑交相辉映，又称石窟艺术走廊。",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "title": "多元文化走廊",
+      "content": "儒释道文化体系、伊斯兰文化体系、藏传佛教文化体系在此和谐共存，是中华民族多元文化形成与发展的历史活教材。",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "title": "能源走廊",
+      "content": "风能、光伏、石油与稀土在此汇聚，G30 连霍高速和西气东输干线并行穿过走廊，是今天仍在运转的一条通道。",
+      "sortOrder": 6
+    }
+  ],
+  "historyFigures": [
+    {
+      "id": 1,
+      "name": "张骞",
+      "role": "凿空者",
+      "quote": "前 138 年出使西域，凿空之路自此打通，中国走向世界的第一条通道由此开启。",
+      "isHighlight": true,
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "name": "霍去病",
+      "role": "骠骑将军",
+      "quote": "前 121 年两次出击河西，匈奴退居漠北，自此列四郡、据两关。",
+      "isHighlight": true,
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "name": "鸠摩罗什",
+      "role": "译经者",
+      "quote": "344—409 年，中国佛学史上第一个系统用汉语传播佛经的人，舌舍利葬于武威。",
+      "isHighlight": false,
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "name": "萨迦班智达与阔端",
+      "role": "凉州会谈",
+      "quote": "1247 年凉州会谈，西藏正式纳入中国版图的历史见证。",
+      "isHighlight": true,
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "name": "乐僔 / 昙曜",
+      "role": "开窟者",
+      "quote": "366 年乐僔开莫高窟，北凉昙曜开天梯山石窟，石窟艺术走廊自此始。",
+      "isHighlight": true,
+      "sortOrder": 5
+    }
+  ],
+  "relics": [
+    {
+      "id": 1,
+      "group": "石窟艺术走廊",
+      "name": "天梯山石窟",
+      "location": "武威",
+      "description": "石窟鼻祖，北凉沮渠蒙逊召集昙曜开凿，云冈、龙门石窟的源头。",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "group": "石窟艺术走廊",
+      "name": "马蹄寺石窟",
+      "location": "张掖",
+      "description": "北凉始建，共有 70 余处窟龛，集石窟艺术、祁连山风光与藏族风情于一体。",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "group": "石窟艺术走廊",
+      "name": "榆林窟",
+      "location": "瓜州",
+      "description": "莫高窟艺术系统的一个分支，唐至清壁画 4200 平方米。",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "group": "石窟艺术走廊",
+      "name": "莫高窟",
+      "location": "敦煌",
+      "description": "735 个洞窟，4.5 万平方米壁画，前后延续约 1000 年，中国石窟艺术集大成者。",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "group": "关隘与长城",
+      "name": "玉门关",
+      "location": "敦煌",
+      "description": "汉武帝时期设立，丝绸之路北道咽喉，春风不度玉门关。",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "group": "关隘与长城",
+      "name": "阳关",
+      "location": "敦煌",
+      "description": "与玉门关分扼天山南北路，西出阳关无故人。",
+      "sortOrder": 6
+    },
+    {
+      "id": 7,
+      "group": "关隘与长城",
+      "name": "嘉峪关",
+      "location": "嘉峪关",
+      "description": "明洪武五年（1372 年）始建，明长城最西端，天下第一雄关。",
+      "sortOrder": 7
+    },
+    {
+      "id": 13,
+      "group": "关隘与长城",
+      "name": "悬壁长城",
+      "location": "嘉峪关",
+      "description": "明嘉靖十八年为加固关城西翼而筑，长 750 米，沿黑山陡壁斜挂而上，坡度近 45 度，人称「西部八达岭」。墙体以砾石与黄土夯筑，是明长城就地取材的典型做法。",
+      "sortOrder": 8
+    },
+    {
+      "id": 14,
+      "group": "关隘与长城",
+      "name": "长城第一墩",
+      "location": "嘉峪关",
+      "description": "明长城最西端的墩台，立于讨赖河北岸 56 米高的断崖之上，与关城、悬壁长城共同构成明代西端完整的防御体系。",
+      "sortOrder": 9
+    },
+    {
+      "id": 8,
+      "group": "汉唐遗存",
+      "name": "雷台汉墓",
+      "location": "武威",
+      "description": "出土铜奔马（马踏飞燕），1983 年被确定为中国旅游标志。",
+      "sortOrder": 10
+    },
+    {
+      "id": 9,
+      "group": "汉唐遗存",
+      "name": "锁阳城遗址",
+      "location": "瓜州",
+      "description": "我国保存最完好的汉唐古城之一，世界文化遗产。",
+      "sortOrder": 11
+    },
+    {
+      "id": 10,
+      "group": "汉唐遗存",
+      "name": "骆驼城遗址",
+      "location": "张掖高台",
+      "description": "国内现存最大、保存最完整的汉唐古代文化遗址。",
+      "sortOrder": 12
+    },
+    {
+      "id": 11,
+      "group": "汉唐遗存",
+      "name": "西汉酒泉胜迹",
+      "location": "酒泉",
+      "description": "园内古酒泉相传为霍去病大破匈奴后倾酒与将士共饮之处，清代左宗棠驻节肃州时手书西汉酒泉胜迹碑。",
+      "sortOrder": 13
+    },
+    {
+      "id": 17,
+      "group": "汉唐遗存",
+      "name": "山丹军马场",
+      "location": "张掖山丹",
+      "description": "祁连山冷龙岭下的牧场，自西汉元鼎年间屯牧至今两千余年，被认为是现存最古老的皇家马场。盛夏油菜花与草甸相接，马群散在山脚。",
+      "sortOrder": 14
+    },
+    {
+      "id": 15,
+      "group": "汉唐遗存",
+      "name": "新城魏晋墓群",
+      "location": "嘉峪关",
+      "description": "戈壁之下的魏晋砖室墓群，已发掘十余座。墓砖上绘有宴饮、农耕、驿传与烤肉图像，被称为「地下画廊」，嘉峪关烤肉的历史图像源头即出于此。",
+      "sortOrder": 15
+    },
+    {
+      "id": 12,
+      "group": "古城与楼阁",
+      "name": "酒泉钟鼓楼",
+      "location": "酒泉",
+      "description": "始建于前凉，明代重修，三层木楼通高约二十四米，立于旧城十字街心，为肃州古城仅存的地标。",
+      "sortOrder": 16
+    },
+    {
+      "id": 16,
+      "group": "古城与楼阁",
+      "name": "张掖大佛寺",
+      "location": "张掖",
+      "description": "西夏崇宗年间始建，大佛殿内卧佛身长 34.5 米，是国内现存最大的室内泥塑卧佛。殿内两壁存明清《西游记》壁画，是研究小说早期传播的重要实物。",
+      "sortOrder": 17
+    },
+    {
+      "id": 18,
+      "group": "古城与楼阁",
+      "name": "武威文庙",
+      "location": "武威",
+      "description": "明代始建，为西北规模最大的文庙建筑群。桂籍殿前悬明清匾额四十余方，人称「匾海」，是河西儒学教育兴盛的实证。",
+      "sortOrder": 18
+    }
+  ],
+  "historyEvents": [
+    {
+      "id": 1,
+      "year": "前 138 年",
+      "title": "张骞凿空西域",
+      "person": "张骞",
+      "category": "人物",
+      "description": "张骞第一次出使西域，凿空之路自此始。",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "year": "前 121 年",
+      "title": "霍去病两击河西",
+      "person": "霍去病",
+      "category": "人物",
+      "description": "霍去病两次出击河西，匈奴退居漠北。",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "year": "前 121 年",
+      "title": "设酒泉郡",
+      "person": "",
+      "category": "事件",
+      "description": "霍去病两破匈奴后，汉廷置武威、酒泉二郡，酒泉因城下泉水甘冽如酒得名，河西四郡自此始。",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "year": "前 111 年",
+      "title": "设敦煌郡",
+      "person": "",
+      "category": "事件",
+      "description": "设敦煌郡，列四郡，据两关。",
+      "sortOrder": 4
+    },
+    {
+      "id": 14,
+      "year": "前 111 年",
+      "title": "设张掖郡",
+      "person": "",
+      "category": "事件",
+      "description": "取「张国臂掖，以通西域」之意设郡。张掖自此成为河西四郡中扼守走廊中段的枢纽，与敦煌一东一西，共同控扼丝路。",
+      "sortOrder": 5
+    },
+    {
+      "id": 5,
+      "year": "344—409 年",
+      "title": "鸠摩罗什译经",
+      "person": "鸠摩罗什",
+      "category": "人物",
+      "description": "鸠摩罗什系统译经，舌舍利葬武威。",
+      "sortOrder": 6
+    },
+    {
+      "id": 6,
+      "year": "366 年",
+      "title": "乐僔开凿莫高窟",
+      "person": "乐僔",
+      "category": "事件",
+      "description": "乐僔开凿莫高窟，千年营建自此始。",
+      "sortOrder": 7
+    },
+    {
+      "id": 7,
+      "year": "397—439 年",
+      "title": "北凉开凿天梯山石窟",
+      "person": "昙曜",
+      "category": "事件",
+      "description": "北凉开凿天梯山石窟，昙曜主持，史称石窟鼻祖。",
+      "sortOrder": 8
+    },
+    {
+      "id": 15,
+      "year": "609 年",
+      "title": "隋炀帝西巡焉支山",
+      "person": "",
+      "category": "事件",
+      "description": "隋炀帝西巡至张掖，登焉支山接见西域二十七国使者，史称「万国博览会」，是中原帝王西行最远的一次。",
+      "sortOrder": 9
+    },
+    {
+      "id": 8,
+      "year": "1247 年",
+      "title": "凉州会谈",
+      "person": "萨迦班智达与阔端",
+      "category": "事件",
+      "description": "凉州会谈，西藏正式纳入中国版图。",
+      "sortOrder": 10
+    },
+    {
+      "id": 16,
+      "year": "1275 年",
+      "title": "马可波罗旅居甘州",
+      "person": "",
+      "category": "人物",
+      "description": "《马可波罗行纪》记他在甘州（今张掖）停留近一年，记载了当地寺院规模与商旅往来的盛况。",
+      "sortOrder": 11
+    },
+    {
+      "id": 9,
+      "year": "1372 年",
+      "title": "嘉峪关始建",
+      "person": "",
+      "category": "遗迹",
+      "description": "嘉峪关始建，明长城最西端。",
+      "sortOrder": 12
+    },
+    {
+      "id": 17,
+      "year": "1539 年",
+      "title": "嘉峪关大规模重修",
+      "person": "",
+      "category": "遗迹",
+      "description": "明嘉靖十八年，尚书翟銮巡视河西后上疏加固关城，两翼长城与悬壁长城相继修筑，形成今日所见格局。",
+      "sortOrder": 13
+    },
+    {
+      "id": 10,
+      "year": "1873—1876 年",
+      "title": "左宗棠驻节肃州",
+      "person": "左宗棠",
+      "category": "人物",
+      "description": "陕甘总督左宗棠以肃州为西征大本营筹办粮运，并手书西汉酒泉胜迹碑，酒泉成为收复新疆的后方枢纽。",
+      "sortOrder": 14
+    },
+    {
+      "id": 11,
+      "year": "1900 年",
+      "title": "藏经洞发现",
+      "person": "王圆箓",
+      "category": "事件",
+      "description": "藏经洞发现，敦煌学自此兴。",
+      "sortOrder": 15
+    },
+    {
+      "id": 12,
+      "year": "1970 年",
+      "title": "东方红一号升空",
+      "person": "",
+      "category": "当代",
+      "description": "酒泉卫星发射中心成功发射中国第一颗人造地球卫星，河西戈壁成为新中国航天事业的起点。",
+      "sortOrder": 16
+    },
+    {
+      "id": 13,
+      "year": "2025 年",
+      "title": "国家遗产线路方案发布",
+      "person": "",
+      "category": "当代",
+      "description": "《河西走廊国家遗产线路建设实施方案》发布。",
+      "sortOrder": 17
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "name": "3 天精华线",
+      "days": 3,
+      "cities": [
+        "敦煌"
+      ],
+      "description": "敦煌一地深度游：莫高窟 + 鸣沙山月牙泉 + 阳关玉门关雅丹西线，适合时间紧张的首次到访者。",
+      "type": "经典",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "name": "5 天经典线",
+      "days": 5,
+      "cities": [
+        "张掖",
+        "嘉峪关",
+        "敦煌"
+      ],
+      "description": "张掖七彩丹霞出发，经嘉峪关关城，抵达敦煌莫高窟，一次走完河西走廊三大名片。",
+      "type": "经典",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "name": "7 天全线",
+      "days": 7,
+      "cities": [
+        "武威",
+        "张掖",
+        "酒泉",
+        "嘉峪关",
+        "敦煌"
+      ],
+      "description": "从武威雷台汉墓到天梯山石窟，再到张掖、嘉峪关、敦煌，完整纵贯河西走廊。",
+      "type": "经典",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "name": "石窟艺术线",
+      "days": 5,
+      "cities": [
+        "武威",
+        "张掖",
+        "酒泉",
+        "敦煌"
+      ],
+      "description": "天梯山石窟 → 马蹄寺 → 榆林窟 → 莫高窟，沿石窟艺术走廊看千年佛教艺术中国化历程。",
+      "type": "文化",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "name": "地质研学线",
+      "days": 4,
+      "cities": [
+        "张掖",
+        "敦煌"
+      ],
+      "description": "七彩丹霞、平山湖大峡谷、雅丹魔鬼城，一次看遍丹霞、雅丹与沙漠地貌。",
+      "type": "研学",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "name": "自驾环线",
+      "days": 7,
+      "cities": [
+        "武威",
+        "张掖",
+        "酒泉",
+        "嘉峪关",
+        "敦煌"
+      ],
+      "description": "沿 G30 连霍高速一路向西，戈壁、雪山、绿洲交替，最适合自驾的西部黄金路段。",
+      "type": "自驾",
+      "sortOrder": 6
+    }
+  ],
+  "tips": [
+    {
+      "id": 1,
+      "category": "气候",
+      "content": "昼夜温差大，即使夏季也要备一件外套。",
+      "icon": "temperature",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "category": "海拔",
+      "content": "沿线海拔 1000-3500 米，乌鞘岭等高海拔路段注意慢行。",
+      "icon": "mountain",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "category": "防晒",
+      "content": "紫外线强，墨镜、帽子、防晒霜必备。",
+      "icon": "sun",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "category": "安全",
+      "content": "戈壁与雅丹区域不要擅自离开步道，也不要驶入无信号的非开放路段。",
+      "icon": "safety",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "category": "人流",
+      "content": "7-8 月与国庆为旺季，丹霞与鸣沙山建议早晚错峰游览。",
+      "icon": "people",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "category": "补给",
+      "content": "城市之间加油站和便利店间隔较远，自驾请提前加满油，车上常备饮水。",
+      "icon": "water",
+      "sortOrder": 6
+    },
+    {
+      "id": 7,
+      "category": "证件",
+      "content": "身份证放随身包里，莫高窟、鸣沙山都要刷证进；学生证本科以下多半半价，研究生证不一定认。",
+      "icon": "id",
+      "sortOrder": 7
+    },
+    {
+      "id": 8,
+      "category": "衣物",
+      "content": "白天短袖够用，早晚要加抓绒；鸣沙山别穿凉鞋，沙子灌鞋还烫脚。",
+      "icon": "clothes",
+      "sortOrder": 8
+    },
+    {
+      "id": 9,
+      "category": "信号",
+      "content": "敦煌往雅丹、玉门关一线信号断断续续，导航提前下离线包，和司机约好集合点。",
+      "icon": "signal",
+      "sortOrder": 9
+    }
+  ],
+  "localFoods": [
+    {
+      "id": 1,
+      "name": "驴肉黄面",
+      "category": "美食",
+      "city": "敦煌",
+      "priceLevel": "",
+      "description": "手工拉制的黄面加入碱水与蓬灰揉成，细如龙须、长如金线，浇一勺香菇驴肉丁臊子，位列敦煌八大怪。",
+      "sortOrder": 1,
+      "imageUrl": "assets/img/foods/food-01.jpg"
+    },
+    {
+      "id": 2,
+      "name": "搓鱼面",
+      "category": "美食",
+      "city": "张掖",
+      "priceLevel": "",
+      "description": "明清传下的老手艺，三揉三醒后手工搓成寸长面鱼，中间粗两头尖。烩、干拌、炒三吃，2024 年入选甘肃省第五批省级非遗。",
+      "sortOrder": 2,
+      "imageUrl": "assets/img/foods/food-02.jpg"
+    },
+    {
+      "id": 3,
+      "name": "三套车",
+      "category": "美食",
+      "city": "武威",
+      "priceLevel": "",
+      "description": "凉州行面配腊汁卤肉，再来一碗冰糖红枣茯茶，三者缺一不可。相传左宗棠西征途经凉州时得名，武威北关市场最地道。",
+      "sortOrder": 3,
+      "imageUrl": "assets/img/foods/food-03.jpg"
+    },
+    {
+      "id": 4,
+      "name": "嘉峪关烤肉",
+      "category": "美食",
+      "city": "嘉峪关",
+      "priceLevel": "",
+      "description": "祁连羊铁钎串肉炭火烤制，浸羊油二次炙烤至外焦里嫩。魏晋墓画像砖上已有烤肉串图景，当地人说除了羊毛，羊身上都是宝。",
+      "sortOrder": 4,
+      "imageUrl": "assets/img/foods/food-04.jpg"
+    },
+    {
+      "id": 5,
+      "name": "糊锅",
+      "category": "美食",
+      "city": "酒泉",
+      "priceLevel": "",
+      "description": "鸡汤打底，蚕豆粉汁熬成糊，下粉块、鸡丝、面筋与掰碎的麻花，姜与胡椒提辛香。2007 年列入酒泉市首批非遗。",
+      "sortOrder": 5,
+      "imageUrl": "assets/img/foods/food-05.jpg"
+    },
+    {
+      "id": 6,
+      "name": "胡羊焖饼",
+      "category": "美食",
+      "city": "敦煌",
+      "priceLevel": "",
+      "description": "羊肉与薄面饼同锅焖炖，源自丝路胡人的膳食习俗。敦煌人待客的头道菜——焖饼子上了桌，这门亲事基本就定了。",
+      "sortOrder": 6,
+      "imageUrl": "assets/img/foods/food-06.jpg"
+    },
+    {
+      "id": 7,
+      "name": "炒拨拉",
+      "category": "美食",
+      "city": "张掖",
+      "priceLevel": "",
+      "description": "羊心肝肺肚肠切块，配洋葱、青红椒与孜然，在铸铁鏊子上猛火爆炒，翻勺拨拉间烟火气四起。传说与霍去病犒军有关。",
+      "sortOrder": 7,
+      "imageUrl": "assets/img/foods/food-07.jpg"
+    },
+    {
+      "id": 8,
+      "name": "牛肉小饭",
+      "category": "美食",
+      "city": "张掖",
+      "priceLevel": "",
+      "description": "面丁、粉条、豆腐都切成米粒大小，故称小饭。牛骨汤底加胡椒姜粉，香辣浓稠，是张掖人一天的开始。",
+      "sortOrder": 8,
+      "imageUrl": "assets/img/foods/food-08.jpg"
+    },
+    {
+      "id": 9,
+      "name": "羊肉粉汤",
+      "category": "美食",
+      "city": "嘉峪关",
+      "priceLevel": "",
+      "description": "羊肉炖得熟而不烂、带着韧劲，粉丝吸饱鲜醇汤汁，一勺辣子下去香辣爽口，冬天喝一碗从胃暖到脚。",
+      "sortOrder": 9,
+      "imageUrl": "assets/img/foods/food-09.jpg"
+    },
+    {
+      "id": 10,
+      "name": "锁阳油饼",
+      "category": "美食",
+      "city": "酒泉",
+      "priceLevel": "",
+      "description": "沙生药材锁阳磨粉，与小麦粉烫面后经六道工序炸成，色泽咖啡、外脆内软。药食同源，出了酒泉难寻。",
+      "sortOrder": 10,
+      "imageUrl": "assets/img/foods/food-10.jpg"
+    },
+    {
+      "id": 11,
+      "name": "敦煌枸杞",
+      "category": "特产",
+      "city": "敦煌",
+      "priceLevel": "40-150/斤",
+      "description": "阳关脚下沙壤地种的红枸杞，粒大味甜，晒干后泡茶泡酒皆宜。",
+      "sortOrder": 11,
+      "imageUrl": "assets/img/souvenirs/souvenir-01.jpg"
+    },
+    {
+      "id": 12,
+      "name": "酒泉夜光杯",
+      "category": "特产",
+      "city": "酒泉",
+      "priceLevel": "80-300",
+      "description": "祁连山老玉制成，薄如蝉翼，斟酒时对光可见纹路；酒泉最拿得出手的一件伴手礼。",
+      "sortOrder": 12,
+      "imageUrl": "assets/img/souvenirs/souvenir-02.jpg"
+    },
+    {
+      "id": 14,
+      "name": "武威铜奔马摆件",
+      "category": "特产",
+      "city": "武威",
+      "priceLevel": "80-600",
+      "description": "雷台汉墓铜奔马（马踏飞燕）仿制摆件，中国旅游标志，纪念首选。",
+      "sortOrder": 14,
+      "imageUrl": "assets/img/souvenirs/souvenir-04.jpg"
+    },
+    {
+      "id": 15,
+      "name": "敦煌蜜杏 / 李广杏干",
+      "category": "特产",
+      "city": "敦煌",
+      "priceLevel": "30-80/袋",
+      "description": "祁连山雪水灌溉，七月蜜杏压枝，晒成杏干酸甜开胃。",
+      "sortOrder": 15,
+      "imageUrl": "assets/img/souvenirs/souvenir-05.jpg"
+    },
+    {
+      "id": 16,
+      "name": "祁连雪菊",
+      "category": "特产",
+      "city": "张掖",
+      "priceLevel": "40-90/斤",
+      "description": "海拔 3000 米以上的高山野菊，泡水金黄透亮，清热解毒。",
+      "sortOrder": 16,
+      "imageUrl": "assets/img/souvenirs/souvenir-06.jpg"
+    },
+    {
+      "id": 17,
+      "name": "锁阳 / 肉苁蓉",
+      "category": "特产",
+      "city": "酒泉",
+      "priceLevel": "40-200/斤",
+      "description": "瓜州、金塔戈壁特产，补肾阳、益精血，炖汤泡酒皆可。",
+      "sortOrder": 17,
+      "imageUrl": "assets/img/souvenirs/souvenir-07.jpg"
+    },
+    {
+      "id": 18,
+      "name": "莫高窟壁画明信片",
+      "category": "特产",
+      "city": "敦煌",
+      "priceLevel": "20-60/套",
+      "description": "精选唐代飞天、九色鹿、反弹琵琶等经典壁画，官方授权印制。",
+      "sortOrder": 18,
+      "imageUrl": "assets/img/souvenirs/souvenir-08.jpg"
+    },
+    {
+      "id": 19,
+      "name": "祁连山牦牛肉干",
+      "category": "特产",
+      "city": "张掖",
+      "priceLevel": "80-180/斤",
+      "description": "肃南裕固族自治县牦牛肉风干而成，越嚼越香，耐储耐运。",
+      "sortOrder": 19,
+      "imageUrl": "assets/img/souvenirs/souvenir-09.jpg"
+    },
+    {
+      "id": 20,
+      "name": "嘉峪关葡萄酒",
+      "category": "特产",
+      "city": "嘉峪关",
+      "priceLevel": "50-300/瓶",
+      "description": "北纬 39° 葡萄种植黄金带，祁连雪水灌溉，戈壁昼夜温差大、糖分足。紫轩等庄园出产的干红，瓶身还印着天下第一雄关。",
+      "sortOrder": 20,
+      "imageUrl": "assets/img/souvenirs/souvenir-10.jpg"
+    },
+    {
+      "id": 21,
+      "name": "武威酿皮",
+      "category": "美食",
+      "city": "武威",
+      "priceLevel": "",
+      "description": "麦面洗浆后上笼蒸皮，切条配面筋，浇辣油、香醋与蒜汁。酸辣凉爽、柔韧筋道，武威街头一年四季都在卖。",
+      "sortOrder": 11,
+      "imageUrl": "assets/img/foods/food-11.jpg"
+    },
+    {
+      "id": 22,
+      "name": "杏皮水",
+      "category": "美食",
+      "city": "敦煌",
+      "priceLevel": "",
+      "sortOrder": 12,
+      "imageUrl": "assets/img/foods/杏皮水.jpg",
+      "description": "李广杏干熬煮的酸甜饮品，冰镇后一口解腻，沙洲夜市人手一杯，配烤肉最对味。"
+    },
+    {
+      "id": 23,
+      "name": "泡儿油糕",
+      "category": "美食",
+      "city": "敦煌",
+      "priceLevel": "",
+      "sortOrder": 13,
+      "imageUrl": "assets/img/foods/泡儿油糕.jpg",
+      "description": "上世纪八十年代敦煌宾馆挖掘复原的甜点，下油锅表皮鼓起密密小泡，酥松透亮，咬开满口香甜。"
+    },
+    {
+      "id": 24,
+      "name": "张掖卷子鸡",
+      "category": "美食",
+      "city": "张掖",
+      "priceLevel": "",
+      "sortOrder": 14,
+      "imageUrl": "assets/img/foods/张掖卷子鸡.jpg",
+      "description": "本地人又叫鸡肉垫卷子，面卷铺在鸡肉上焖熟，吸饱汤汁筋道入味，金张掖十大名菜之一。"
+    },
+    {
+      "id": 25,
+      "name": "武威面皮子",
+      "category": "美食",
+      "city": "武威",
+      "priceLevel": "",
+      "sortOrder": 15,
+      "imageUrl": "assets/img/foods/面皮子.jpg",
+      "description": "面粉蒸成半透明薄皮，切条配面筋，浇酱油、香醋、蒜汁与辣油。凉州人从春吃到冬，四季都离不开。"
+    },
+    {
+      "id": 26,
+      "name": "米汤油馓子",
+      "category": "美食",
+      "city": "武威",
+      "priceLevel": "",
+      "sortOrder": 16,
+      "imageUrl": "assets/img/foods/米汤油馓子.jpg",
+      "description": "黄米加扁豆慢熬成稠米汤，泡上金黄酥脆的油馓子，干吃香脆、泡汤软糯，别处吃不到的凉州早点。"
+    },
+    {
+      "id": 27,
+      "name": "嘉峪关烧壳子",
+      "category": "美食",
+      "city": "嘉峪关",
+      "priceLevel": "",
+      "sortOrder": 17,
+      "imageUrl": "assets/img/foods/烧壳子.jpg",
+      "description": "又叫烧烤饼，发面装进特制罐子埋进麦草火灰里烤熟，外脆内软，唐五代时就是当地主食。"
+    },
+    {
+      "id": 28,
+      "name": "粉蒸牛羊肉",
+      "category": "美食",
+      "city": "嘉峪关",
+      "priceLevel": "",
+      "sortOrder": 18,
+      "imageUrl": "assets/img/foods/粉蒸牛羊肉.jpg",
+      "description": "牛羊肉裹上炒米粉上笼蒸透，肉香混着米香，软糯不腻，嘉峪关小吃榜上的常客。"
+    },
+    {
+      "id": 29,
+      "name": "拨疙瘩",
+      "category": "美食",
+      "city": "酒泉",
+      "priceLevel": "",
+      "sortOrder": 19,
+      "imageUrl": "assets/img/foods/拨疙瘩.jpg",
+      "description": "面糊用筷子拨成小疙瘩下锅，配羊肉臊子或酸辣汤，短小筋道、吸汁入味，中国地域十大名小吃之一。"
+    },
+    {
+      "id": 30,
+      "name": "素烧面筋",
+      "category": "美食",
+      "city": "酒泉",
+      "priceLevel": "",
+      "sortOrder": 20,
+      "imageUrl": "assets/img/foods/素烧面筋.jpg",
+      "description": "面筋手撕成块，先炸后烧，配青红椒与木耳收浓汁，筋道弹牙、汁水挂得住，酒泉人常拿它当一道素菜。"
+    }
+  ],
+  "meals": [
+    {
+      "id": 1,
+      "time": "早餐",
+      "title": "在城里吃扎实",
+      "content": "早点安排在住宿附近，选面食、鸡蛋和热汤；去石窟或戈壁前不要空腹，也不用为网红店绕远路。",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "time": "午餐",
+      "title": "跟着景区节奏走",
+      "content": "长距离移动或连走西线时，午餐从简，提前备水和干粮；在市区停留则正常用餐，避开最晒的午后赶路。",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "time": "晚餐",
+      "title": "回城以后再细吃",
+      "content": "把地方菜和夜市留在晚上，按当天所在城市挑选，不必一餐吃遍所有招牌；吃完再确认次日车程与预约时间。",
+      "sortOrder": 3
+    }
+  ],
+  "heritage": [
+    {
+      "id": 1,
+      "name": "敦煌曲子戏",
+      "city": "敦煌",
+      "kind": "曲艺",
+      "intro": "流传于敦煌民间的地方小戏，唱腔接近秦腔与眉户，常在节庆和庙会上清唱。",
+      "experience": "敦煌市文化馆不定期有惠民演出，旅游旺季沙州夜市也有短段清唱。",
+      "imageUrl": "assets/img/戏子曲.jpg",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "name": "河西宝卷",
+      "city": "武威",
+      "kind": "口头文学",
+      "intro": "唐代变文的余绪，用韵散相间的方式说唱佛经与民间故事，凉州一带至今有人抄卷、念卷。",
+      "experience": "武威市非遗馆可看抄本与录音，部分乡镇庙会仍有念卷活动。",
+      "imageUrl": "assets/img/heritage-baojuan.jpg",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "name": "夜光杯雕",
+      "city": "酒泉",
+      "kind": "传统技艺",
+      "intro": "取祁连山老山玉，经选料、掏膛、打磨等二十余道工序，杯壁薄如纸，透光可见玉纹。",
+      "experience": "酒泉夜光杯厂有参观车间，可亲手试磨一只素杯，成品按玉料计价。",
+      "imageUrl": "assets/img/heritage-yeguangbei.jpg",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "name": "凉州攻鼓子",
+      "city": "武威",
+      "kind": "传统舞蹈",
+      "intro": "源于古代军旅鼓舞，鼓手黑衣白帽、蹲步击鼓，队形如阵法，气势接近战阵演练。",
+      "experience": "春节社火与武威文庙祭典期间可见，平日可在非遗馆看影像与鼓具。",
+      "imageUrl": "assets/img/heritage-gongguzi.jpg",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "name": "裕固族织褐子",
+      "city": "张掖",
+      "kind": "传统技艺",
+      "intro": "用牦牛毛与羊毛手工捻线、木机织褐，做帐篷、褡裢与服饰，纹样记录部族迁徙。",
+      "experience": "肃南裕固族自治县民俗村寨可体验捻线与上机，需提前联系村寨接待点。",
+      "imageUrl": "assets/img/heritage-hezi.jpg",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "name": "嘉峪关风雨雕",
+      "city": "嘉峪关",
+      "kind": "传统美术",
+      "intro": "以戈壁风砺石的天然孔洞与纹理造型，略加雕琢成关隘、驼队与山川，不加彩、不上釉。",
+      "experience": "关城景区外的工艺街可观看选石与雕刻过程，小件便于携带。",
+      "imageUrl": "assets/img/heritage-fengyudiao.jpg",
+      "sortOrder": 6
+    }
+  ]
+}

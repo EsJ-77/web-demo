@@ -1,0 +1,210 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>历史 · 河西锦廊</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=33" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main>
+    <!-- 版块 1：六重身份 -->
+    <section class="section" style="background-image:url('assets/img/hero-history.jpg');background-size:cover;background-position:center;background-attachment:fixed">
+      <div class="container" style="background:rgba(250,240,226,.88);padding:40px;border-radius:4px">
+        <div class="section-head">
+          <div class="kicker">六个侧面</div>
+          <h1>河西走廊的六重身份</h1>
+          <p>它是地理的、民族的、历史的、艺术的、多元文化的，也是能源的走廊。</p>
+        </div>
+        <div class="id-grid" id="identityGrid"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <!-- 板块 2：谁塑造了这条路 -->
+    <section class="section" style="background-image:url('assets/img/sec-figures.jpg');background-size:cover;background-position:center;background-attachment:fixed">
+      <div class="container" style="background:rgba(250,240,226,.88);padding:40px;border-radius:4px">
+        <div class="section-head">
+          <div class="kicker">丝路人物</div>
+          <h2>谁塑造了这条路</h2>
+          <p>凿空者、将军、译经人、会谈者与开窟人。</p>
+        </div>
+        <div class="figure-row" id="figureRow"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <!-- 板块 3：留下了什么 -->
+    <section class="section" style="background-image:url('assets/img/sec-relics.jpg');background-size:cover;background-position:center;background-attachment:fixed">
+      <div class="container" style="background:rgba(250,240,226,.88);padding:40px;border-radius:4px">
+        <div class="section-head">
+          <div class="kicker">走廊遗物</div>
+          <h2>留下了什么</h2>
+        </div>
+        <div id="relicGroups"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <!-- 板块 4：横向时间轴 -->
+    <section class="section" style="background-image:url('assets/img/sec-timeline.jpg');background-size:cover;background-position:center;background-attachment:fixed">
+      <div class="container" style="background:rgba(250,240,226,.9);padding:40px;border-radius:4px">
+        <div class="section-head">
+          <div class="kicker">两千年</div>
+          <h2>两千年，一条线</h2>
+          <p>横向滚动，从张骞凿空走到国家遗产线路。</p>
+        </div>
+        <div class="tl-filters" id="tlFilters"></div>
+        <div class="timeline" id="timeline"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div>
+          <h2>这些故事，都在这条路上</h2>
+          <p>看完这些，再决定什么时候出发、留几天。</p>
+        </div>
+        <a class="btn" href="guide.html">看行前准备</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/common.js?v=32"></script>
+  <script>
+    renderNav('history');
+    renderFooter();
+
+    const GROUP_LINES = {
+      石窟艺术走廊: '从武威到敦煌，一条石窟艺术走廊。',
+      关隘与长城: '汉设两关，明筑雄关，河西走廊的咽喉从未改变。',
+      汉唐遗存: '铜奔马、锁阳城、骆驼城，汉唐河西的实物见证。',
+    };
+    const CAT_COLORS = { 人物: '#2e4a3f', 事件: '#8b4513', 遗迹: '#c98a4b', 当代: '#5c7a5f' };
+
+    (async () => {
+      const [sections, figures, relics, events] = await Promise.all([
+        apiGet('historySections'),
+        apiGet('historyFigures'),
+        apiGet('relics'),
+        apiGet('historyEvents'),
+      ]);
+
+      // 板块 1：六重身份 + 每重视角下的旅行落点
+      const ID_TRAVEL = {
+        地理走廊: '想看丹霞去张掖，想看雅丹去敦煌，想看草原翻祁连。',
+        民族走廊: '武威、张掖的裕固族与藏族聚落，是这条走廊的民族注脚。',
+        历史走廊: '武威雷台、张掖大佛寺、嘉峪关关城，按时间顺序串起来看。',
+        艺术走廊: '天梯山、马蹄寺、榆林窟、莫高窟，一条石窟线走到底。',
+        多元文化走廊: '同一座城里，文庙、佛寺、清真寺常常只隔几条街。',
+        能源走廊: '连霍高速与西电东送干线，今天仍沿着这条走廊向西。',
+      };
+      document.getElementById('identityGrid').innerHTML = sortByOrder(sections)
+        .map(
+          (s) => `
+          <div class="card id-card">
+            <h3>${esc(s.title)}</h3>
+            <p>${esc(s.content)}</p>
+            ${ID_TRAVEL[s.title] ? `
+            <div class="quote-strip travel-note">
+              ${esc(ID_TRAVEL[s.title])}
+              <span class="qs-src">旅行落点</span>
+            </div>` : ''}
+          </div>`,
+        )
+        .join('');
+
+      // 板块 2：谁塑造了这条路
+      document.getElementById('figureRow').innerHTML = sortByOrder(figures)
+        .map(
+          (f) => `
+          <div class="card figure-card">
+            <div class="role">${esc(f.role)}</div>
+            <h3>${esc(f.name)}</h3>
+            <p style="font-size: 14px;color:var(--ink-soft);margin:4px 0">${esc(f.quote)}</p>
+          </div>`,
+        )
+        .join('');
+
+      // 板块 3（按 group 分组，location 改成 tag）
+      const groups = [...new Set(sortByOrder(relics).map((r) => r.group))];
+      document.getElementById('relicGroups').innerHTML = groups
+        .map((g) => {
+          const items = sortByOrder(relics.filter((r) => r.group === g));
+          const shown = items.slice(0, 3);
+          return `
+          <div class="relic-group">
+            <h3>${esc(g)}</h3>
+            <div class="gline">${esc(GROUP_LINES[g] || '')}</div>
+            <div class="relic-grid ${shown.length === 3 ? 'cols-3' : ''}">
+              ${shown
+                .map(
+                  (r) => `
+                <div class="card relic-card">
+                  <span class="tag">${esc(r.location)}</span>
+                  <h4 style="margin-top:8px">${esc(r.name)}</h4>
+                  <p>${esc(r.description)}</p>
+                </div>`,
+                )
+                .join('')}
+            </div>
+            ${items.length > shown.length
+              ? `<p style="margin:8px 0 0;font-size:13px;color:var(--ink-soft)">另有 ${items.length - shown.length} 处，按城市列在 <a href="cities.html" style="color:var(--brick)">五城页</a>。</p>`
+              : ''}
+          </div>`;
+        })
+        .join('');
+
+      // 板块 4：时间轴 + 分类筛选
+      const cats = ['全部', ...new Set(events.map((e) => e.category))];
+      const tlFilters = document.getElementById('tlFilters');
+      const timeline = document.getElementById('timeline');
+
+      const JUN_TITLES = ['设酒泉郡', '设敦煌郡', '设张掖郡'];
+      const MERGED_JUN = {
+        year: '前 121—前 111 年',
+        category: '事件',
+        title: '设河西四郡',
+        description: '武威、张掖、酒泉、敦煌四郡相继设立，走廊正式纳入中原行政体系。',
+      };
+
+      function renderTimeline(cat) {
+        let list = sortByOrder(cat === '全部' ? events : events.filter((e) => e.category === cat));
+        if (list.some((e) => JUN_TITLES.includes(e.title))) {
+          list = list.filter((e) => !JUN_TITLES.includes(e.title));
+          const after = list.findIndex((e) => e.title === '霍去病两击河西');
+          list.splice(after >= 0 ? after + 1 : 0, 0, MERGED_JUN);
+        }
+        timeline.innerHTML = list
+          .map(
+            (e) => `
+            <div class="tl-item" style="--c:${CAT_COLORS[e.category] || '#8b4513'}">
+              <div class="cat">${esc(e.category)}</div>
+              <div class="year">${esc(e.year)}</div>
+              <h4>${esc(e.title)}</h4>
+              <p>${esc(e.description)}</p>
+            </div>`,
+          )
+          .join('');
+      }
+
+      tlFilters.innerHTML = cats
+        .map((c, i) => `<button class="${i === 0 ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`)
+        .join('');
+      tlFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        tlFilters.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTimeline(btn.dataset.cat);
+      });
+      renderTimeline('全部');
+    })().catch((e) => {
+      console.error(e);
+      document.getElementById('identityGrid').innerHTML =
+        '<div class="loading">数据加载失败，请确认 json-server 已启动（http://localhost:3000）</div>';
+    });
+  </script>
+</body>
+</html>

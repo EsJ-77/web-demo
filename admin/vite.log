@@ -1,0 +1,143 @@
+﻿
+> vue3-antdv-admin@2.0.0 dev
+> vp dev
+
+Port 8088 is in use, trying another one...
+
+  [34m[1mVITE+[22m v1.4.0[39m  [2mready in [0m[1m44368[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m8089[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.136.1:[1m8089[22m/[39m  [2mVMware Network Adap…[22m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.229.1:[1m8089[22m/[39m  [2mVMware Network Adap…[22m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://10.123.21.129:[1m8089[22m/[39m  [2mWLAN[22m
+  ➜  Vue DevTools: Open http://localhost:8089/__devtools__/ as a separate window
+  ➜  Vue DevTools: Press Alt(⌥)+Shift(⇧)+D in App to toggle the Vue DevTools
+npm.cmd : Browserslist: browsers data (caniuse-lite) is 18 months old. Please run:
+所在位置 行:18 字符: 12
++ cd $admin; & "$node22\npm.cmd" run dev 2>&1 | Out-File -FilePath "$ad ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Browserslist: b...ld. Please run::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[2m18:32:41[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/basic/pro-config-provider/index.vue[22m
+[2m18:33:20[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.less[22m
+[2m18:34:23[22m [36m[1m[vite+][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m18:34:23[22m [36m[1m[vite+][22m[39m server restarted.
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: EEXIST: file already exists, mkdir 'C:\Users\LENOVO\Desktop\web demo
+\admin\dist\tinymce-resource\skins\ui\oxide-dark'
+    at async mkdir (node:internal/fs/promises:860:10)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:308:3) {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide-dark'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: EEXIST: file already exists, mkdir 'C:\Users\LENOVO\Desktop\web demo
+\admin\dist\tinymce-resource\skins\ui\oxide'
+    at async mkdir (node:internal/fs/promises:860:10)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:308:3) {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: EEXIST: file already exists, mkdir 'C:\Users\LENOVO\Desktop\web demo
+\admin\dist\tinymce-resource\skins\content\default'
+    at async mkdir (node:internal/fs/promises:860:10)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:308:3) {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\content\\default'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: EEXIST: file already exists, mkdir 'C:\Users\LENOVO\Desktop\web demo
+\admin\dist\tinymce-resource\skins\ui\oxide'
+    at async mkdir (node:internal/fs/promises:860:10)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:308:3) {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: EEXIST: file already exists, mkdir 'C:\Users\LENOVO\Desktop\web demo
+\admin\dist\tinymce-resource\skins\ui\oxide-dark'
+    at async mkdir (node:internal/fs/promises:860:10)
+    at async mkDirAndCopy (node:internal/fs/cp/cp:308:3) {
+  errno: -4075,
+  code: 'EEXIST',
+  syscall: 'mkdir',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide-dark'
+}
+[2m18:34:33[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/basic/pro-config-provider/index.vue[22m
+[2m18:42:54[22m [36m[1m[vite+][22m[39m [32mvite.config.ts changed, restarting server...[39m
+[2m18:42:54[22m [36m[1m[vite+][22m[39m server restarted.
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: ENOENT: no such file or directory, unlink 'C:\Users\LENOVO\Desktop\w
+eb demo\admin\dist\tinymce-resource\skins\ui\oxide-dark\content.css'
+    at async unlink (node:internal/fs/promises:1067:10)
+    at async mayCopyFile (node:internal/fs/cp/cp:246:5)
+    at async copyDir (node:internal/fs/cp/cp:320:19) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'unlink',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide-dark\\content.css'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: ENOENT: no such file or directory, unlink 'C:\Users\LENOVO\Desktop\w
+eb demo\admin\dist\tinymce-resource\skins\content\default\content.css'
+    at async unlink (node:internal/fs/promises:1067:10)
+    at async mayCopyFile (node:internal/fs/cp/cp:246:5)
+    at async copyDir (node:internal/fs/cp/cp:320:19) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'unlink',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\content\\default\\content.css'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: ENOENT: no such file or directory, unlink 'C:\Users\LENOVO\Desktop\w
+eb demo\admin\dist\tinymce-resource\skins\ui\oxide\content.css'
+    at async unlink (node:internal/fs/promises:1067:10)
+    at async mayCopyFile (node:internal/fs/cp/cp:246:5)
+    at async copyDir (node:internal/fs/cp/cp:320:19) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'unlink',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide\\content.css'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: ENOENT: no such file or directory, unlink 'C:\Users\LENOVO\Desktop\w
+eb demo\admin\dist\tinymce-resource\skins\ui\oxide-dark\content.inline.min.css'
+    at async unlink (node:internal/fs/promises:1067:10)
+    at async mayCopyFile (node:internal/fs/cp/cp:246:5)
+    at async copyDir (node:internal/fs/cp/cp:320:19) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'unlink',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide-dark\\content.inline.min
+.css'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: ENOENT: no such file or directory, unlink 'C:\Users\LENOVO\Desktop\w
+eb demo\admin\dist\tinymce-resource\skins\content\default\content.min.ts'
+    at async unlink (node:internal/fs/promises:1067:10)
+    at async mayCopyFile (node:internal/fs/cp/cp:246:5)
+    at async copyDir (node:internal/fs/cp/cp:320:19) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'unlink',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\content\\default\\content.min.ts'
+}
+[@admin-pkg/vite-plugin-tinymce-resource]:  Error: ENOENT: no such file or directory, unlink 'C:\Users\LENOVO\Desktop\w
+eb demo\admin\dist\tinymce-resource\skins\ui\oxide\content.inline.min.css'
+    at async unlink (node:internal/fs/promises:1067:10)
+    at async mayCopyFile (node:internal/fs/cp/cp:246:5)
+    at async copyDir (node:internal/fs/cp/cp:320:19) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'unlink',
+  path: 'C:\\Users\\LENOVO\\Desktop\\web demo\\admin\\dist\\tinymce-resource\\skins\\ui\\oxide\\content.inline.min.css'
+}
+[2m18:47:26[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/account.ts[22m
+[2m18:47:28[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/auth.ts[22m
+[2m18:47:30[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/api/backend/api/captcha.ts[22m
+[2m19:27:08[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.less[22m
+[2m19:27:10[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/styles/index.less[22m
+[2m19:27:11[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/basic/pro-config-provider/index.vue[22m
+[2m19:27:20[22m [36m[1m[vite+][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mindex.html[22m

@@ -1,0 +1,495 @@
+/* ====== 河西锦廊 · 复古怀旧风后台主题 ====== */
+/* 旧纸张不会浮起：不做位移与缩放；氧化是地质过程：过渡不短于 150ms */
+:root {
+  /* 油墨色 */
+  --color-sepia: #8b4513;
+  --color-sepia-deep: #6f3710;
+  --color-brick: #c94c4c;
+  --color-forest: #2e4a3f;
+  --color-sand: #d4a373;
+  --color-olive: #816904;
+
+  /* Surfaces */
+  --color-paper: #f5e6d3;
+  --color-paper-lift: #faf0e2;
+  --color-paper-deep: #eee0cb;
+
+  /* Text */
+  --color-text: #4a2f16;
+  --color-text-muted: #6b4a2f;
+  --color-text-faint: #8f7659;
+
+  /* Line */
+  --line: rgba(139, 69, 19, 0.25);
+  --line-strong: rgba(139, 69, 19, 0.4);
+
+  /* Radius */
+  --radius-card: 4px;
+  --radius-btn: 4px;
+  --radius-input: 4px;
+  --radius-stamp: 999px;
+
+  /* Motion */
+  --slow: 300ms ease-out;
+
+  /* Typography */
+  --font-serif: Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', system-ui, sans-serif;
+
+  /* Layout */
+  --page-max-width: 1440px;
+  --section-gap: 32px;
+  --card-padding: 32px;
+  --element-gap: 24px;
+}
+
+/* ====== 全局基础 ====== */
+html,
+body,
+#app {
+  background-color: var(--color-paper) !important;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-serif);
+  color: var(--color-sepia);
+}
+
+/* ====== Ant Design 组件覆盖 ====== */
+
+/* Layout */
+.ant-layout {
+  background-color: var(--color-paper) !important;
+  font-family: var(--font-sans) !important;
+}
+
+.ant-layout-content {
+  background-color: var(--color-paper) !important;
+  padding: 24px !important;
+}
+
+.ant-layout-header {
+  background-color: var(--color-paper-lift) !important;
+  height: 60px !important;
+  line-height: 60px !important;
+  border-bottom: 2px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+/* Sider — 纸面，不是玻璃 */
+.ant-layout-sider {
+  background: var(--color-paper-lift) !important;
+  border-right: 2px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+.ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+}
+
+/* Menu */
+.ant-menu {
+  background: transparent !important;
+  border-inline-end: none !important;
+  padding-top: 8px;
+}
+
+.ant-menu-sub {
+  background: transparent !important;
+}
+
+.ant-menu-item,
+.ant-menu-submenu-title {
+  height: 40px !important;
+  line-height: 40px !important;
+  border-radius: var(--radius-btn) !important;
+  margin: 2px 4px !important;
+  font-size: 13px !important;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted) !important;
+  transition: background var(--slow), color var(--slow), box-shadow var(--slow) !important;
+}
+
+.ant-menu-item:hover,
+.ant-menu-submenu-title:hover {
+  background: rgba(139, 69, 19, 0.07) !important;
+  color: var(--color-sepia) !important;
+}
+
+.ant-menu-item-selected {
+  background: rgba(139, 69, 19, 0.1) !important;
+  color: var(--color-sepia) !important;
+  font-weight: 500;
+  box-shadow: inset 3px 0 0 var(--color-sepia);
+}
+
+.ant-menu-item-selected > .ant-menu-title-content,
+.ant-menu-item-selected > .ant-menu-title-content a {
+  color: var(--color-sepia) !important;
+}
+
+.ant-menu-inline-collapsed {
+  background: transparent !important;
+}
+
+.ant-menu-title-content,
+.ant-menu-submenu-title .ant-menu-title-content {
+  font-size: 13px;
+}
+
+/* Card */
+.ant-card {
+  background: var(--color-paper-lift) !important;
+  border-radius: var(--radius-card) !important;
+  border: 2px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: border-color var(--slow) !important;
+}
+
+.ant-card:hover {
+  border-color: var(--line-strong) !important;
+}
+
+.ant-card-head {
+  border-bottom: 1px solid var(--line) !important;
+  padding: 16px 24px !important;
+  min-height: auto !important;
+  font-weight: 700;
+  color: var(--color-sepia);
+}
+
+.ant-card-head-title {
+  font-family: var(--font-serif);
+  font-size: 16px !important;
+  letter-spacing: 0.06em;
+  color: var(--color-sepia);
+}
+
+.ant-card-body {
+  padding: 24px !important;
+}
+
+/* Button — 凸版 */
+.ant-btn {
+  border-radius: var(--radius-btn) !important;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  box-shadow: none !important;
+  transition: background var(--slow), border-color var(--slow), color var(--slow) !important;
+}
+
+.ant-btn-primary {
+  background: var(--color-sepia) !important;
+  border: 2px solid var(--color-sepia) !important;
+  color: var(--color-paper) !important;
+  padding-inline: 18px;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background: var(--color-sepia-deep) !important;
+  border-color: var(--color-sepia-deep) !important;
+  color: var(--color-paper) !important;
+}
+
+.ant-btn-primary:active {
+  background: transparent !important;
+  border-color: var(--color-sepia) !important;
+  color: var(--color-sepia) !important;
+}
+
+.ant-btn-default {
+  background: transparent !important;
+  border: 2px solid var(--line-strong) !important;
+  color: var(--color-text) !important;
+}
+
+.ant-btn-default:hover,
+.ant-btn-default:focus {
+  background: rgba(139, 69, 19, 0.06) !important;
+  border-color: var(--color-sepia) !important;
+  color: var(--color-sepia) !important;
+}
+
+.ant-btn-link {
+  color: var(--color-sepia) !important;
+  letter-spacing: 0.04em;
+}
+
+.ant-btn-link:hover {
+  color: var(--color-sepia-deep) !important;
+}
+
+/* Table */
+.ant-table-wrapper {
+  background: transparent;
+}
+
+.ant-table {
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+}
+
+.ant-table-thead > tr > th {
+  background: var(--color-paper-deep) !important;
+  color: var(--color-sepia) !important;
+  font-family: var(--font-serif);
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--line-strong) !important;
+  padding: 12px 16px !important;
+}
+
+.ant-table-tbody > tr > td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line) !important;
+  font-size: 13px;
+  padding: 12px 16px !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(139, 69, 19, 0.05) !important;
+}
+
+/* Input / Select */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  border-radius: var(--radius-input) !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  border-color: var(--line-strong) !important;
+  transition: border-color var(--slow), background var(--slow) !important;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-select:hover .ant-select-selector {
+  border-color: var(--color-sepia) !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: var(--color-sepia) !important;
+  box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.12) !important;
+}
+
+/* Modal — 像一张印刷卡片 */
+.ant-modal-content {
+  background: var(--color-paper-lift) !important;
+  border: 2px solid var(--line-strong) !important;
+  border-top: 6px solid var(--color-sepia) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+
+.ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 20px 24px 16px !important;
+}
+
+.ant-modal-title {
+  font-family: var(--font-serif);
+  color: var(--color-sepia) !important;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.ant-modal-body {
+  padding: 24px !important;
+}
+
+.ant-modal-footer {
+  border-top: 1px solid var(--line) !important;
+  padding: 12px 24px 20px !important;
+}
+
+/* Drawer */
+.ant-drawer-content {
+  background: var(--color-paper-lift) !important;
+  border-left: 2px solid var(--line-strong);
+}
+
+.ant-drawer-header {
+  border-bottom: 2px solid var(--line) !important;
+}
+
+/* Form */
+.ant-form-item-label > label {
+  font-weight: 500 !important;
+  color: var(--color-text) !important;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.ant-form-item-required::before {
+  color: var(--color-brick) !important;
+}
+
+/* Tag — 邮戳 */
+.ant-tag {
+  border-radius: var(--radius-stamp) !important;
+  border: 1px solid var(--line-strong) !important;
+  background: rgba(255, 255, 255, 0.35);
+  padding: 2px 12px !important;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Pagination */
+.ant-pagination-item {
+  border-radius: var(--radius-btn) !important;
+  border-color: var(--line-strong) !important;
+  background: transparent !important;
+}
+
+.ant-pagination-item-active {
+  background: var(--color-sepia) !important;
+  border-color: var(--color-sepia) !important;
+}
+
+.ant-pagination-item-active a {
+  color: var(--color-paper) !important;
+}
+
+/* Empty */
+.ant-empty-description {
+  color: var(--color-text-faint);
+}
+
+/* Tabs */
+.ant-tabs-nav::before {
+  border-bottom-color: var(--line) !important;
+}
+
+.ant-tabs-tab {
+  letter-spacing: 0.06em;
+}
+
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--color-sepia) !important;
+  font-weight: 600;
+}
+
+.ant-tabs-ink-bar {
+  background: var(--color-sepia) !important;
+  border-radius: 0;
+}
+
+/* Popover / Tooltip / Dropdown */
+.ant-tooltip-inner {
+  border-radius: var(--radius-btn) !important;
+  background: var(--color-forest) !important;
+  color: var(--color-paper) !important;
+}
+
+.ant-popover-inner,
+.ant-dropdown-menu {
+  border-radius: var(--radius-card) !important;
+  background: var(--color-paper-lift) !important;
+  border: 2px solid var(--line-strong);
+  box-shadow: none !important;
+}
+
+.ant-dropdown-menu-item:hover {
+  background: rgba(139, 69, 19, 0.08) !important;
+}
+
+/* Message / Notification */
+.ant-message-notice-content,
+.ant-notification-notice {
+  background: var(--color-paper-lift) !important;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+
+/* Scrollbar — 纸与棕 */
+*::-webkit-scrollbar-track-piece {
+  border-radius: 0;
+  background-color: var(--color-paper-deep);
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: rgba(139, 69, 19, 0.35);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 69, 19, 0.55);
+}
+
+/* Links */
+a {
+  color: var(--color-sepia);
+  transition: color var(--slow);
+}
+
+a:hover {
+  color: var(--color-sepia-deep);
+}
+
+/* Logo area in sider */
+.layout-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 20px;
+  border-bottom: 2px solid var(--line);
+  margin-bottom: 12px;
+}
+
+.layout-logo .logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-card);
+  background: var(--color-sepia);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--color-paper);
+  font-size: 16px;
+}
+
+.layout-logo .logo-text {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-sepia);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.layout-logo .logo-sub {
+  font-size: 11px;
+  color: var(--color-text-faint);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}

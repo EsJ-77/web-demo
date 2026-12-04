@@ -1,0 +1,12 @@
+{
+  "name": "hexi-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "河西锦廊 - json-server 数据层（前台只读 + 后台 CRUD + 模拟登录）",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "json-server": "0.17.4"
+  }
+}

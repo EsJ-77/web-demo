@@ -1,0 +1,280 @@
+﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五城 · 河西锦廊</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=33" />
+</head>
+<body>
+  <header class="nav" id="nav"></header>
+
+  <main>
+    <!-- 抽象地图 -->
+    <section class="section" style="background-image:url('assets/img/hero-cities.jpg');background-size:cover;background-position:center;background-attachment:fixed">
+      <div class="container" style="background:rgba(250,240,226,.9);padding:40px;border-radius:4px">
+        <div class="section-head">
+          <div class="kicker">走廊全图</div>
+          <h1>一条走廊，五座城</h1>
+          <p>北边是荒漠，南边是祁连，五座城自东向西排开。悬停看概况，点击进城。</p>
+        </div>
+        <div class="map-wrap">
+          <div class="map-panel corridor" aria-label="河西走廊横向示意">
+            <div class="corridor-cities" id="mapCities"></div>
+            <div class="corridor-axis">
+              <span>东 · 乌鞘岭</span>
+              <span class="ca-dist">约 1100 公里</span>
+              <span>星星峡 · 西</span>
+            </div>
+          </div>
+          <div class="card map-info" id="mapInfo">
+            <div class="loading">加载中…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 五城深页 Tab（数据驱动） -->
+    <section class="section" style="background:var(--paper-veil);padding-top:40px">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">一城细看</div>
+          <h2>深入每座城</h2>
+          <p>点城名切换。先看这城凭什么值得停，再往下是值得看的东西和发生过的事。</p>
+        </div>
+        <div class="city-tabs" id="cityTabs"><div class="loading">加载中…</div></div>
+        <div id="cityPanels"><div class="loading">加载中…</div></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div>
+          <h2>想去的城，怎么串成一条线</h2>
+          <p>把想去的城圈出来，再去行前页按天数连线。</p>
+        </div>
+        <a class="btn" href="guide.html">看行前准备</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="assets/js/common.js?v=32"></script>
+  <script>
+    renderNav('cities');
+    renderFooter();
+
+    const MAP_ORDER = ['武威', '张掖', '酒泉', '嘉峪关', '敦煌'];
+
+    // 地点别名（归并遗物 location 变体）
+    const CITY_ALIAS = {
+      '武威': ['武威'],
+      '张掖': ['张掖', '张掖高台', '山丹', '民乐'],
+      '酒泉': ['酒泉', '肃州', '瓜州'],
+      '嘉峪关': ['嘉峪关'],
+      '敦煌': ['敦煌'],
+    };
+    // 人物 → 城市（events.person 匹配）
+    const PERSON_CITY = {
+      '霍去病': '武威',
+      '鸠摩罗什': '武威',
+      '乐僔': '敦煌',
+      '王圆箓': '敦煌',
+      '萨迦班智达与阔端': '武威',
+      '昙曜': '武威',
+    };
+
+    // 16:10 裁切时的焦点位置（按各图主体所在高度设定）
+    const CITY_IMG_POS = {
+      张掖: 'center 50%',
+      敦煌: 'center 100%',
+      嘉峪关: 'center 50%',
+      武威: 'center 25%',
+      酒泉: 'center 100%',
+    };
+    (async () => {
+      const [cities, relics, events, routes] = await Promise.all([
+        apiGet('cities'), apiGet('relics'), apiGet('historyEvents'), apiGet('routes'),
+      ]);
+      const cityList = sortByOrder(cities);
+      const byName = Object.fromEntries(cityList.map((c) => [c.name, c]));
+      const mapCities = MAP_ORDER.map((n) => byName[n]).filter(Boolean);
+
+      // 遗物按城分组
+      function relicsOf(cityName) {
+        const aliases = CITY_ALIAS[cityName] || [cityName];
+        return sortByOrder(relics).filter((r) => aliases.some((a) => r.location.includes(a)));
+      }
+      // 事件按城分组（person 匹配 or title 关键词匹配）
+      function eventsOf(cityName) {
+        const persons = Object.entries(PERSON_CITY).filter(([, v]) => v === cityName).map(([k]) => k);
+        const aliases = CITY_ALIAS[cityName] || [cityName];
+        return sortByOrder(events).filter(
+          (e) => persons.includes(e.person) || aliases.some((a) => e.title.includes(a) || e.description.includes(a)),
+        );
+      }
+      // 路线按城匹配
+      function routesOf(cityName) {
+        return sortByOrder(routes).filter((r) => (r.cities || []).includes(cityName));
+      }
+
+      // === 走廊带城市节点 ===
+      document.getElementById('mapCities').innerHTML = mapCities
+        .map((c) => {
+          const relicsN = relicsOf(c.name).length;
+          const eventsN = eventsOf(c.name).length;
+          return `
+          <div class="map-city" data-name="${esc(c.name)}" style="--c:${esc(c.colorHex)}">
+            <span class="mc-dot"></span>
+            <span class="mc-name">${esc(c.name)}</span>
+            <span class="mc-meta">${relicsN} 处遗物 · ${eventsN} 件要事</span>
+          </div>`;
+        })
+        .join('');
+
+      // 地图悬停面板
+      const mapInfo = document.getElementById('mapInfo');
+      function renderInfo(c) {
+        const relicsN = relicsOf(c.name).length;
+        const eventsN = eventsOf(c.name).length;
+        const routesN = routesOf(c.name).length;
+        mapInfo.style.borderTop = `5px solid ${esc(c.colorHex)}`;
+        mapInfo.innerHTML = `
+          <h3 style="margin-bottom:4px">${esc(c.name)}</h3>
+          <div class="mi-tag" style="font-size: 14px">${esc(c.color)} · ${esc(c.tagline)}</div>
+          <p style="margin:10px 0 14px">${esc(c.intro)}</p>
+          <div style="display:flex;gap:14px;font-size: 14px;color:var(--ink-soft);letter-spacing:1px">
+            <span>🏛️ ${relicsN} 处遗物</span>
+            <span>📜 ${eventsN} 件要事</span>
+            <span>🛣️ ${routesN} 条路线经过</span>
+          </div>`;
+      }
+
+      // === Tab 按钮 ===
+      const cityTabs = document.getElementById('cityTabs');
+      cityTabs.innerHTML = cityList
+        .map(
+          (c, i) => `
+          <button class="city-tab ${i === 0 ? 'active' : ''}" data-city="${esc(c.name)}" style="--city-accent:${esc(c.colorHex)}">
+            ${esc(c.name)}
+          </button>`,
+        )
+        .join('');
+
+      // === 生成 5 个 panel ===
+      const cityPanels = document.getElementById('cityPanels');
+      cityPanels.innerHTML = cityList
+        .map((c, i) => {
+          const relicsForCity = relicsOf(c.name);
+          const eventsForCity = eventsOf(c.name);
+          const routesForCity = routesOf(c.name);
+          const hlTags = (c.highlights || []).slice(0, 8).map((h) => `<span class="tag">${esc(h)}</span>`).join('');
+
+          return `
+          <div class="city-panel ${i === 0 ? 'active' : ''}" data-panel="${esc(c.name)}">
+            <!-- Hero -->
+            <div class="cp-hero" style="--city-accent:${esc(c.colorHex)}">
+              <div>
+                <h3>${esc(c.name)}</h3>
+                <div class="mi-tag">${esc(c.color)} · ${esc(c.tagline)}</div>
+                <p>${esc(c.intro)}</p>
+                ${c.memory ? `<div class="cp-mem">${esc(c.memory)}</div>` : ''}
+                <div style="margin-top:12px">
+                  <div class="cp-highlights">${hlTags}</div>
+                </div>
+              </div>
+              <div class="cp-hero-side">
+                ${CITY_IMAGES[c.name] ? `<div class="cp-photo"><img src="${CITY_IMAGES[c.name]}" alt="${esc(c.name)}地标" style="object-position:${CITY_IMG_POS[c.name] || 'center 50%'}"/></div>` : ''}
+                <div class="cp-swatch" style="--c:${esc(c.colorHex)}">
+                  <i></i>
+                  <div><b>${esc(c.color)}</b><span>${esc(c.colorHex)}</span></div>
+                </div>
+                <span><b>城市别称</b>${esc(c.nickname || '—')}</span>
+                <span><b>最佳时节</b>${esc(c.bestSeason || '5 — 10 月')}</span>
+                <span><b>建议停留</b>${esc(c.stayTime || '1 — 2 天')}</span>
+                <span><b>所属路线</b>${routesForCity.length ? routesForCity.map((r) => esc(r.name)).join(' / ') : '—'}</span>
+              </div>
+            </div>
+
+            <!-- 该城遗物 -->
+            ${relicsForCity.length
+              ? `
+              <div class="cp-section-title">必看遗物 · 共 ${relicsForCity.length} 处</div>
+              <div class="cp-mini-relics">
+                ${relicsForCity
+                  .map(
+                    (r) => `
+                    <div class="card">
+                      <div style="font-size: 13px;letter-spacing:2px;color:var(--ink-soft)">${esc(r.location)}</div>
+                      <h5>${esc(r.name)}</h5>
+                      <p>${esc(r.description)}</p>
+                    </div>`,
+                  )
+                  .join('')}
+              </div>`
+              : `
+              <div class="cp-section-title">关联遗物</div>
+              <p style="font-size: 15px;color:var(--ink-soft)">该城暂无直接遗物数据，可看邻近城市。</p>`}
+
+            <!-- 该城要事 -->
+            ${eventsForCity.length
+              ? `
+              <div class="cp-section-title">历史要事 · 共 ${eventsForCity.length} 件</div>
+              <div class="cp-mini-events">
+                ${eventsForCity
+                  .map(
+                    (e) => `
+                    <div class="tl-item" style="--c:${esc(c.colorHex)}">
+                      <div class="year">${esc(e.year)}</div>
+                      <h4>${esc(e.title)}</h4>
+                      <p>${esc(e.description)}</p>
+                    </div>`,
+                  )
+                  .join('')}
+              </div>`
+              : ''}
+          </div>`;
+        })
+        .join('');
+
+      // === 绑定交互 ===
+      function activateTab(name) {
+        cityTabs.querySelectorAll('.city-tab').forEach((t) => t.classList.toggle('active', t.dataset.city === name));
+        cityPanels.querySelectorAll('.city-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === name));
+      }
+      cityTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.city-tab');
+        if (!btn) return;
+        activateTab(btn.dataset.city);
+        // 滚动到 panel 顶部
+        document.getElementById('cityTabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // 地图悬停 / 点击 → 切 tab
+      document.querySelectorAll('.map-city').forEach((el) => {
+        const c = cityList.find((x) => x.name === el.dataset.name);
+        el.addEventListener('mouseenter', () => {
+          document.querySelectorAll('.map-city').forEach((n) => n.classList.remove('active'));
+          el.classList.add('active');
+          renderInfo(c);
+        });
+        el.addEventListener('click', () => activateTab(c.name));
+      });
+
+      // 默认地图面板 + hash 打开
+      renderInfo(mapCities[0] || cityList[0]);
+      if (location.hash.startsWith('#city-')) {
+        const c = cityList.find((x) => `#city-${x.id}` === location.hash);
+        if (c) {
+          setTimeout(() => activateTab(c.name), 200);
+          setTimeout(() => document.getElementById('cityTabs').scrollIntoView({ behavior: 'smooth' }), 400);
+        }
+      }
+    })().catch((e) => {
+      console.error(e);
+      document.getElementById('mapInfo').innerHTML = '<div class="loading">数据加载失败，请确认 json-server 已启动（http://localhost:3000）</div>';
+    });
+  </script>
+</body>
+</html>
